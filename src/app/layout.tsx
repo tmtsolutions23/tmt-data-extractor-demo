@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     description:
       "AI-powered workflow automation for businesses. Document processing, client intake, and custom integrations.",
   },
+  verification: {
+    google: "1Ni4pMBQpd6_I3CbYFr93uI6iROhinmCXyZeuzzUIu0",
+  },
 };
 
 export default function RootLayout({
