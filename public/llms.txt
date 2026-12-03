@@ -1,0 +1,32 @@
+# TMT Tech Solutions
+
+> TMT Tech Solutions (tmtsolutions.tech) is the site of TMT Tech Solutions LLC, based in Ossining / Westchester, NY. These pages include unofficial study guides for Anthropic Claude certification exams. The guides and the CertForge Labs practice apps are unofficial and are not affiliated with Anthropic. They do not include live exam questions and do not promise a passing result.
+
+TMT Tech Solutions also publishes unofficial Claude certification study apps under the CertForge Labs store on Payhip. Certification exams are offered by Anthropic to people at Claude Partner Network organizations; always use the current official exam guide from Anthropic Partner Academy.
+
+## Guides
+
+- [CCAR-F Study Guide (Unofficial, Updated Dec 2026)](https://www.tmtsolutions.tech/guides/ccar-f-study-guide): Unofficial study guide for Claude Certified Architect – Foundations. Covers the 60-question, 120-minute, 4-of-6 scenario format, five domain weights, the fact that CCAR-F is not part of the December 7, 2026 content update, a 21-day plan, pitfalls, and FAQs.
+- [CCAO-F Study Guide (Unofficial, Updated Dec 2026)](https://www.tmtsolutions.tech/guides/ccao-f-study-guide): Unofficial study guide for Claude Certified Associate – Foundations for exams from December 7, 2026. Covers the 70-item format (60 scored, 10 unscored), six domain weights, what changed from the earlier seven-domain blueprint, a 21-day plan, pitfalls, and FAQs.
+- [CCDV-F Study Guide (Unofficial, Updated Dec 2026)](https://www.tmtsolutions.tech/guides/ccdv-f-study-guide): Unofficial study guide for Claude Certified Developer – Foundations for exams from December 7, 2026. Covers the 70-item format, eight reweighted domains, what changed from the earlier 53-item blueprint, a 21-day plan, pitfalls, and FAQs.
+- [CCAR-P Study Guide (Unofficial, Updated Dec 2026)](https://www.tmtsolutions.tech/guides/ccar-p-study-guide): Unofficial study guide for Claude Certified Architect – Professional for exams from December 7, 2026. Covers the 70-item format, seven reweighted domains (including Integration at 21%), what changed from the earlier 63-item blueprint, a 21-day plan, pitfalls, and FAQs.
+
+## Products
+
+- [CertForge Labs store](https://payhip.com/CertForgeLabs): Unofficial Claude certification study apps by CertForge Labs / TMT Tech Solutions. Not affiliated with Anthropic. No pass guarantee. No live exam questions.
+- [CCAR-F unofficial study app](https://payhip.com/b/oJshe): 217 original practice questions, 159 flashcards, and a 60-question timed mock. $24. Offline in a laptop or desktop browser. Product version 1.0; exam content was not part of the December 7, 2026 update.
+- [CCAO-F unofficial study app](https://payhip.com/b/46phc): 233 original practice questions, 169 flashcards, a 70-question, 120-minute mock, and a 35-question half mock. $24. Aligned to official guide v1.1, effective December 7, 2026.
+- [CCDV-F unofficial study app](https://payhip.com/b/Rz3VK): 229 original practice questions, 162 flashcards, a 70-question, 120-minute mock, and a 35-question half mock. $24. Aligned to official guide v1.1, effective December 7, 2026.
+- [CCAR-P unofficial study app](https://payhip.com/b/ipVWq): 228 original practice questions, 166 flashcards, a 70-question, 120-minute mock, and a 35-question half mock. $29. Aligned to official guide v1.1, effective December 7, 2026.
+- [CertForge four-exam bundle](https://payhip.com/b/6W2jS): All four unofficial study apps for $69.
+- [Free 20-question sampler](https://payhip.com/b/tlU8o): Free unofficial sampler with 20 practice questions covering all four exams.
+
+## Optional
+
+- [TMT Tech Solutions homepage](https://www.tmtsolutions.tech/): Company homepage for TMT Tech Solutions LLC.
+
+## Contact
+
+- Website: https://www.tmtsolutions.tech/
+- Email: info@tmtsolutions.tech
+- Store: https://payhip.com/CertForgeLabs

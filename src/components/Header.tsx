@@ -13,6 +13,7 @@ type NavLink = {
 const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/intake", label: "Client Intake" },
+  { href: "/guides", label: "Study guides" },
   {
     href: "https://dafonte-booking.vercel.app/",
     label: "Booking Site",
@@ -51,7 +52,11 @@ export default function Header() {
 
           <nav className="hidden sm:flex items-center gap-1 ml-2">
             {NAV_LINKS.map((link) => {
-              const isActive = !link.external && pathname === link.href;
+              const isActive =
+                !link.external &&
+                (link.href === "/"
+                  ? pathname === "/"
+                  : pathname === link.href || pathname.startsWith(`${link.href}/`));
               const className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 isActive
                   ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
@@ -88,7 +93,11 @@ export default function Header() {
       {/* Mobile nav */}
       <div className="sm:hidden flex items-center gap-1.5 px-4 pb-3 overflow-x-auto">
         {NAV_LINKS.map((link) => {
-          const isActive = !link.external && pathname === link.href;
+          const isActive =
+            !link.external &&
+            (link.href === "/"
+              ? pathname === "/"
+              : pathname === link.href || pathname.startsWith(`${link.href}/`));
           const className = `px-3 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
             isActive
               ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"

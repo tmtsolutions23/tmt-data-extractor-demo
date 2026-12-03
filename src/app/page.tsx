@@ -156,8 +156,8 @@ export default function LandingPage() {
                 </span>
               </h3>
               <p className="text-base sm:text-lg text-slate-400 leading-relaxed">
-                Three flagship platforms built from the ground up — shipping to
-                real customers today.
+                Three flagship platforms built from the ground up and live
+                today.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
