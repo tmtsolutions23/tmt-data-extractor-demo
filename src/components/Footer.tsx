@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/[0.06]">
@@ -11,6 +13,12 @@ export default function Footer() {
             <span>Ossining, NY</span>
           </div>
           <div className="flex items-center gap-4">
+            <Link
+              href="/guides"
+              className="text-xs text-slate-500 hover:text-amber-400 transition-colors"
+            >
+              Study guides
+            </Link>
             <p className="text-xs text-slate-600">
               AI workflow automation for Westchester businesses
             </p>

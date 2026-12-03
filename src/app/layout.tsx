@@ -15,7 +15,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tmtsolutions.tech"),
+  metadataBase: new URL("https://www.tmtsolutions.tech"),
   title: {
     default: "TMT Tech Solutions | AI Automation for Business",
     template: "%s | TMT Tech Solutions",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "TMT Tech Solutions | AI Automation for Business",
     description:
       "AI-powered workflow automation for businesses. Document processing, client intake, and custom integrations.",
-    url: "https://tmtsolutions.tech",
+    url: "https://www.tmtsolutions.tech",
     siteName: "TMT Tech Solutions",
     locale: "en_US",
     type: "website",
