@@ -30,7 +30,7 @@ const SERVICES = [
     icon: MessageSquare,
     title: "Smart Client Intake",
     description:
-      "AI-powered intake chatbots that gather client information conversationally. Configured for law, medical, real estate, and accounting.",
+      "An AI chat widget for your website that runs your intake conversationally and hands your team a qualified lead. Demos for law, medical, real estate, and accounting.",
     href: "/intake",
     cta: "Try the demo",
   },
@@ -468,9 +468,9 @@ export default function LandingPage() {
                   Client Intake Chatbot
                 </h4>
                 <p className="text-sm text-slate-400 mb-4 flex-1">
-                  AI chatbot that gathers client information through natural
-                  conversation. Supports law, medical, real estate, and CPA
-                  verticals.
+                  Watch an AI chat widget run a full intake on a sample client
+                  website, then try it yourself. Law, medical, real estate and
+                  CPA versions.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
                   Launch demo
