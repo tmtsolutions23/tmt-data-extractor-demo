@@ -1,38 +1,35 @@
-# TMT Solutions: AI document extraction and client intake demos
+# TMT Solutions: company site and AI client-intake demo
 
-**Live:** [tmt-demo.vercel.app](https://tmt-demo.vercel.app)
+**Live:** [tmtsolutions.tech](https://www.tmtsolutions.tech)
 
-A Next.js app that shows two practical AI workflows for small professional-services firms (law, medical, accounting),
-behind a company landing page.
+A Next.js app for TMT Tech Solutions: the company landing page, study guides, and an interactive AI client-intake demo.
 
-## Demos
+## Client intake demo (`/intake`)
 
-**1. Document extraction** (`/extract`)
-- Drop in PDFs, text or CSV files (up to 20 per batch, 10 MB each) and pick a document type: invoice, contract, lease,
-  patient intake form, insurance claim, purchase order, employment agreement or NDA.
-- The model returns every key field as structured JSON: parties, dates, amounts, terms, identifiers.
-- Download the results as an Excel workbook. Several files download together as a single zip.
-- Choose the provider per run: **Claude** (PDFs sent natively as documents) or **OpenAI**.
+- Pick an industry (**law firm**, **medical practice**, **real estate**, **CPA**) and a browser window opens on a
+  fictional client website.
+- **Autoplay walkthrough:** the camera tours the site, zooms to the chat widget in the corner, clicks it and plays a
+  full sample intake. It's scripted (`src/lib/intake-scripts.ts`), so it costs nothing and looks the same every time.
+- **Behind the scenes panel:** the intake form fills in live, then shows what the firm receives: an AI lead summary,
+  lead score, priority, flags and the recommended next step (copy or export as JSON).
+- **Try it yourself:** the widget switches to a live conversation with **Claude Haiku 5.5**. The model records fields
+  through a `record_fields` tool and submits the finished intake with `complete_intake`; `/api/chat` streams
+  newline-delimited JSON events (text, fields, completion) to the page.
 
-**2. Client intake chatbot** (`/intake`)
-- A conversational intake assistant for three verticals: **law firm**, **medical practice** and **CPA firm**.
-- It asks the right questions for that vertical, then fills a structured intake form live as you talk.
-- Each vertical has its own field schema (name, contact details, case type, dates, description…).
+Industry config (fields, mock-site content, bot persona) lives in `src/lib/intake-schemas.ts`. The mock site, chat
+widget, camera/director and firm panel are in `src/components/intake/`.
 
 ## Built for public traffic
 
-- **Prompt-injection defence:** the extraction rules live in the system prompt, separate from document content, and the
-  model is told never to follow instructions found inside a document.
-- **Upload validation:** extension and MIME allow-lists, PDF magic-byte check, size and batch limits, filename
-  sanitising.
-- **Rate limiting** per IP (30 per minute, 300 per day) with LRU caches.
-- **Retry with backoff** on provider rate limits.
+- **Prompt-injection hygiene:** intake rules live in the system prompt; values sent back by the browser are labelled
+  as visitor data, validated against the industry schema and length-capped.
+- **Rate limiting** per IP (30 per minute, 300 per day) with LRU caches, plus message count and length limits.
+- **Cheap by design:** scripted autoplay, Claude Haiku 5.5 at low effort for the live chat.
 - **Security headers,** including a Content-Security-Policy and `nosniff`.
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Anthropic SDK · OpenAI SDK · ExcelJS · JSZip ·
-pdf.js · Vercel
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Anthropic SDK · Vercel
 
 ## Run it locally
 
@@ -40,15 +37,14 @@ pdf.js · Vercel
 npm install
 # .env.local
 #   ANTHROPIC_API_KEY=...
-#   OPENAI_API_KEY=...
 npm run dev        # http://localhost:3000
 ```
 
 | Route | Purpose |
 |---|---|
 | `/` | Landing page |
-| `/extract` | Document extraction demo (`src/app/api/extract`) |
-| `/intake` | Intake chatbot demo (`src/app/api/chat`; verticals in `src/lib/intake-schemas.ts`) |
+| `/intake` | Client intake demo (`src/app/api/chat`; industries in `src/lib/intake-schemas.ts`) |
+| `/guides` | Study guides |
 
 ---
 Built by [TMT Solutions](https://tmtsolutions.tech).
