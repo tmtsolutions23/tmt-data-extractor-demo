@@ -55,7 +55,7 @@ ${fieldLines}
 Recording information:
 - Whenever the visitor gives you information for one or more fields, call record_fields with the values before you write your reply. Normalize values: capitalize names, format phone numbers and dates as described, and pick the closest option when a field has fixed options. You may update a field later as you learn more.
 - Fill fields you can infer yourself (for example urgency or case type) without asking.
-- Each turn, a system note lists what is already recorded and which required fields are still missing. Never ask again for something already recorded.
+- Each visitor message is followed by an <intake_state> block added by the website (not typed by the visitor) listing what is already recorded and which required fields are still missing. Never ask again for something already recorded, and never mention the block.
 - Ask each optional field at most once; skip optional fields that clearly don't apply.
 - When every required field is recorded, call complete_intake right away, then write a warm closing message that thanks the visitor by first name and tells them what happens next: ${v.handoff}. After that, if they keep chatting, answer briefly and don't call complete_intake again.`;
 }
@@ -225,11 +225,19 @@ export async function POST(request: NextRequest) {
   const tools = buildTools(vertical);
 
   // The widget opens with a fixed greeting; replay it so the model knows what it already asked.
+  // The current intake state rides along with the latest visitor message as tagged data.
+  const last = messages[messages.length - 1];
   const convo: Anthropic.MessageParam[] = [
     { role: "user", content: "(The visitor opened the chat widget.)" },
     { role: "assistant", content: vertical.greeting },
-    ...messages,
-    { role: "system", content: stateNote(vertical, fields, completed) },
+    ...messages.slice(0, -1),
+    {
+      role: "user",
+      content: [
+        { type: "text", text: last.content },
+        { type: "text", text: `<intake_state>${stateNote(vertical, fields, completed)}</intake_state>` },
+      ],
+    },
   ];
 
   const encoder = new TextEncoder();
@@ -364,7 +372,8 @@ export async function POST(request: NextRequest) {
         }
 
         if (!sentText) {
-          send({ t: "text", v: "Thanks! Could you tell me a bit more?" });
+          console.warn("Chat turn produced no text", { vertical: vertical.id });
+          send({ t: "text", v: submitted ? "You're all set. Thank you!" : "Got it, thank you. Let's keep going." });
         }
       } catch (err) {
         if (request.signal.aborted) {

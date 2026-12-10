@@ -81,7 +81,7 @@ export default function IntakePage() {
           {/* Industry picker */}
           <div
             className={`grid gap-3 ${vertical ? "grid-cols-2 sm:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"}`}
-            role="tablist"
+            role="group"
             aria-label="Choose an industry"
           >
             {Object.values(VERTICALS).map((v) => {
@@ -92,8 +92,7 @@ export default function IntakePage() {
                   <button
                     key={v.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => launch(v.id)}
                     className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${
                       active
@@ -110,8 +109,6 @@ export default function IntakePage() {
                 <button
                   key={v.id}
                   type="button"
-                  role="tab"
-                  aria-selected={false}
                   onClick={() => launch(v.id)}
                   className="group flex flex-col rounded-2xl border border-white/[0.08] bg-navy-900/40 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-amber-500/30 hover:bg-navy-900/60 sm:p-6"
                 >

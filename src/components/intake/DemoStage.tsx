@@ -76,6 +76,7 @@ export default function DemoStage({ config, script }: Props) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<WidgetMessage[]>([]);
   const [botTyping, setBotTyping] = useState(false);
+  const [streaming, setStreaming] = useState(false);
   const [input, setInput] = useState("");
   const [teaser, setTeaser] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -152,6 +153,7 @@ export default function DemoStage({ config, script }: Props) {
     setOpen(false);
     setMessages([]);
     setBotTyping(false);
+    setStreaming(false);
     setInput("");
     setTeaser(false);
     setPressed(false);
@@ -297,12 +299,13 @@ export default function DemoStage({ config, script }: Props) {
 
   const sendLive = useCallback(async () => {
     const text = input.trim();
-    if (!text || botTyping) return;
+    if (!text || streaming) return;
     setError(null);
     setInput("");
     const history = [...messagesRef.current, { id: ++msgId.current, role: "user" as const, text }];
     setMessages(history);
     setBotTyping(true);
+    setStreaming(true);
 
     const controller = new AbortController();
     liveAbort.current = controller;
@@ -377,10 +380,14 @@ export default function DemoStage({ config, script }: Props) {
       if ((e as Error).name === "AbortError") return;
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
-      if (liveAbort.current === controller) liveAbort.current = null;
-      setBotTyping(false);
+      // A reset aborts the request and has already cleared the scene; don't touch the new one.
+      if (liveAbort.current === controller) {
+        liveAbort.current = null;
+        setBotTyping(false);
+        setStreaming(false);
+      }
     }
-  }, [botTyping, config.id, input, mergeFields, result]);
+  }, [streaming, config.id, input, mergeFields, result]);
 
   const transform = useMemo(() => cameraTransform(camera.rect, vw, vh), [camera.rect, vw, vh]);
   const camMs = reducedMotion ? 0 : camera.ms;
@@ -441,6 +448,7 @@ export default function DemoStage({ config, script }: Props) {
                 open={open}
                 messages={messages}
                 botTyping={botTyping}
+                busy={streaming}
                 input={input}
                 interactive={phase === "live"}
                 filled={filled}

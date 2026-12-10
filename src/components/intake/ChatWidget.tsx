@@ -15,6 +15,8 @@ type Props = {
   open: boolean;
   messages: WidgetMessage[];
   botTyping: boolean;
+  /** A live reply is still streaming in. */
+  busy?: boolean;
   input: string;
   interactive: boolean;
   filled: number;
@@ -45,11 +47,12 @@ export default function ChatWidget(p: Props) {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [p.messages, p.botTyping, p.completed]);
 
+  // Focus the input on desktop only: on phones it would keep popping the keyboard.
   useEffect(() => {
-    if (p.interactive && p.open && !p.botTyping) {
+    if (p.interactive && p.open && !p.busy && window.matchMedia("(pointer: fine)").matches) {
       inputRef.current?.focus({ preventScroll: true });
     }
-  }, [p.interactive, p.open, p.botTyping]);
+  }, [p.interactive, p.open, p.busy]);
 
   const pct = p.total ? Math.round((p.filled / p.total) * 100) : 0;
 
@@ -215,7 +218,7 @@ export default function ChatWidget(p: Props) {
           />
           <button
             type="submit"
-            disabled={!p.interactive || !p.input.trim() || p.botTyping}
+            disabled={!p.interactive || !p.input.trim() || p.botTyping || p.busy}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-40"
             style={{ background: c.primary, color: c.primaryInk }}
             aria-label="Send"

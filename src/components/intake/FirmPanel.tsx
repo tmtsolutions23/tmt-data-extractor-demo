@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Inbox, Copy, Download, Check, Sparkles, ArrowRight, Flag } from "lucide-react";
 import type { IntakeResult, VerticalConfig } from "@/lib/intake-schemas";
 
@@ -20,6 +20,8 @@ const PRIORITY_STYLE: Record<IntakeResult["priority"], string> = {
 
 export default function FirmPanel({ config, fields, flash, result }: Props) {
   const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
   const required = config.schema.filter((f) => f.required);
   const filledRequired = required.filter((f) => fields[f.key]).length;
   const pct = required.length ? (filledRequired / required.length) * 100 : 0;
@@ -40,7 +42,8 @@ export default function FirmPanel({ config, fields, flash, result }: Props) {
     try {
       await navigator.clipboard.writeText(payload());
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      clearTimeout(copiedTimer.current);
+      copiedTimer.current = window.setTimeout(() => setCopied(false), 1800);
     } catch {
       /* clipboard unavailable */
     }
