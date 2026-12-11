@@ -139,8 +139,15 @@ export function useSpeech(defaultOn = true) {
           if (synth.paused) synth.resume();
           synth.speak(u);
           // Chrome sometimes leaves its queue stuck so nothing ever starts: clear it and retry once.
+          // Generous: the Mac's speech engine can take a couple of seconds to start its first line.
           watchdog = setTimeout(() => {
             if (started || finished) return;
+            if (synth.speaking && !retried) {
+              // The engine says it's busy (likely warming up): give it one more window before intervening.
+              retried = true;
+              watchdog = setTimeout(() => !started && !finished && done(), 4000);
+              return;
+            }
             if (!retried) {
               retried = true;
               retrying = true;
@@ -153,7 +160,7 @@ export function useSpeech(defaultOn = true) {
             } else {
               done();
             }
-          }, 1500);
+          }, 5000);
         };
 
         // Chrome drops an utterance queued right after cancel(); give it a beat.
