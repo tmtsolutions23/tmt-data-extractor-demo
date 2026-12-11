@@ -6,7 +6,7 @@ import BrowserFrame from "@/components/demo/BrowserFrame";
 import BusinessSite from "@/components/demo/BusinessSite";
 import FakeCursor, { CtrlButton, HIDDEN_CURSOR, type CursorState } from "@/components/demo/FakeCursor";
 import { Cancelled, useDirector, useReducedMotion, useStartWhenVisible } from "@/components/demo/useDirector";
-import { useSpeech } from "@/components/demo/useSpeech";
+import { unlockSpeech, useSpeech } from "@/components/demo/useSpeech";
 import { FULL_SHOT, type Rect } from "@/lib/demo-camera";
 import type { CallEvent, CallOutcome, ReceptionVertical } from "@/lib/receptionist-demos";
 import PhoneWidget, { CALL_BTN, PHONE, type CallPhase, type CaptionLine } from "./PhoneWidget";
@@ -60,6 +60,13 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
     eventsRef.current = events;
     outcomeRef.current = outcome;
   }, [lines, events, outcome]);
+
+  // Pause and resume the voice with the demo.
+  const { pause: pauseVoice, resume: resumeVoice } = speech;
+  useEffect(() => {
+    if (playing) resumeVoice();
+    else pauseVoice();
+  }, [playing, pauseVoice, resumeVoice]);
 
   // Call timer.
   useEffect(() => {
@@ -136,15 +143,14 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
       for (const line of v.script.lines) {
         setSpeaking(line.who);
         const fallback = Math.min(4200, Math.max(1100, line.text.length * (line.who === "ai" ? 38 : 34)));
-        const speakDone = speech.enabled ? speech.speak(line.text, line.who) : null;
         if (line.who === "caller") await sleep(500, id);
         addLine(line.who, line.text);
-        if (speakDone) {
-          await Promise.race([speakDone, new Promise((r) => setTimeout(r, 15000))]);
-          await sleep(250, id);
-        } else {
-          await sleep(fallback, id);
-        }
+        // Wait for the voice when it's on, but never less than a comfortable reading time,
+        // so captions keep their pace even if the browser blocks speech.
+        const voiced = speech.isOn();
+        const spoken = speech.speak(line.text, line.who);
+        await Promise.all([spoken, sleep(voiced ? Math.round(fallback * 0.6) : fallback, id)]);
+        if (voiced) await sleep(250, id);
         setSpeaking(null);
         addTags(line.tags);
         for (const e of line.events ?? []) {
@@ -193,6 +199,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
 
   // ---- live ----
   const startLiveCall = useCallback(async () => {
+    unlockSpeech();
     cancel();
     resetScene();
     setPhase("live");
@@ -214,6 +221,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
   const sendLive = useCallback(async () => {
     const text = input.trim();
     if (!text || busy || callPhase !== "live") return;
+    unlockSpeech();
     setError(null);
     setInput("");
     const history = [...linesRef.current, { id: ++lineId.current, who: "caller" as const, text }];
@@ -400,7 +408,9 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
         <p className="mt-2 text-xs text-slate-500">
           {interactive
             ? "You're the caller: type what you'd say. The AI checks real availability and books. Use made-up details; nothing is stored."
-            : "Tip: turn the voice on to hear the call."}
+            : speech.enabled
+              ? "Voice is on. Not hearing it? Check your volume, and on iPhone make sure the silent switch is off."
+              : "Turn the voice on to hear the call."}
         </p>
       </div>
 
