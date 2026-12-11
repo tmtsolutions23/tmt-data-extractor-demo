@@ -304,3 +304,32 @@ body::before {
     animation: none;
   }
 }
+
+/* Booking demo */
+@keyframes booking-check {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.booking-check {
+  animation: booking-check 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.booking-pop {
+  transition: transform 160ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.booking-pop:active {
+  transform: scale(0.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-check {
+    animation: none;
+  }
+}

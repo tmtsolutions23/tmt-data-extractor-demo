@@ -1,8 +1,8 @@
-# TMT Solutions: company site and AI client-intake demo
+# TMT Solutions: company site, AI client-intake demo and online-booking demo
 
 **Live:** [tmtsolutions.tech](https://www.tmtsolutions.tech)
 
-A Next.js app for TMT Tech Solutions: the company landing page, study guides, and an interactive AI client-intake demo.
+A Next.js app for TMT Tech Solutions: the company landing page, study guides, and two interactive demos.
 
 ## Client intake demo (`/intake`)
 
@@ -18,6 +18,22 @@ A Next.js app for TMT Tech Solutions: the company landing page, study guides, an
 
 Industry config (fields, mock-site content, bot persona) lives in `src/lib/intake-schemas.ts`. The mock site, chat
 widget, camera/director and firm panel are in `src/components/intake/`.
+
+## Online booking demo (`/booking`)
+
+- Pick a business (**youth soccer training**, **hair salon**, **cycle & strength studio**, **day spa**) and a browser
+  window opens on a fictional business website with real photography (generated for this site, in `public/booking/`).
+- **Autoplay walkthrough:** the camera tours the site, a cursor opens the booking widget and books end to end:
+  service or session, staff, date, time slot or bike, details, checkout, confirmation.
+- Each business shows a different booking style: appointments with staff and live slots (salon, spa, with add-ons),
+  sessions with spots left, waitlists and a twice-a-week package (soccer), and a class schedule with a bike map (cycle).
+- **Owner dashboard:** KPIs, the day's schedule (the new booking drops in) and an automation feed: slot hold, client
+  profile, payment, confirmation email and calendar invite, reminder text, review request.
+- **Try it yourself:** the widget becomes fully interactive. Everything runs in the browser; nothing is stored or
+  charged.
+
+Business config lives in `src/lib/booking-demos.ts`; components in `src/components/booking/`. Both demos share the
+browser window, camera, cursor and autoplay director in `src/components/demo/` and `src/lib/demo-camera.ts`.
 
 ## Built for public traffic
 
@@ -44,6 +60,7 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `/` | Landing page |
 | `/intake` | Client intake demo (`src/app/api/chat`; industries in `src/lib/intake-schemas.ts`) |
+| `/booking` | Online booking demo (client-side; businesses in `src/lib/booking-demos.ts`) |
 | `/guides` | Study guides |
 
 ---

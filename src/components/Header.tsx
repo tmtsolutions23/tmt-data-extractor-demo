@@ -14,11 +14,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/intake", label: "Client Intake" },
   { href: "/guides", label: "Study guides" },
-  {
-    href: "https://dafonte-booking.vercel.app/",
-    label: "Booking Site",
-    external: true,
-  },
+  { href: "/booking", label: "Online Booking" },
   {
     href: "https://github.com/tmtsolutions23",
     label: "GitHub",

@@ -1,17 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, SkipForward, Sparkles, Lock, ChevronLeft, ChevronRight, MessageSquareText } from "lucide-react";
-import MockSite, { CANVAS_H, CANVAS_W } from "./MockSite";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Pause, Play, RotateCcw, SkipForward, Sparkles, MessageSquareText } from "lucide-react";
+import MockSite from "./MockSite";
+import BrowserFrame from "@/components/demo/BrowserFrame";
+import FakeCursor, { CtrlButton, HIDDEN_CURSOR, type CursorState } from "@/components/demo/FakeCursor";
+import { Cancelled, useDirector, useReducedMotion, useStartWhenVisible } from "@/components/demo/useDirector";
+import { FULL_SHOT, type Rect } from "@/lib/demo-camera";
 import ChatWidget, { BUBBLE, PANEL, type WidgetMessage } from "./ChatWidget";
 import FirmPanel from "./FirmPanel";
 import type { IntakeResult, VerticalConfig } from "@/lib/intake-schemas";
 import type { IntakeScript } from "@/lib/intake-scripts";
 
-type Rect = { x: number; y: number; w: number; h: number };
-
 const SHOTS: Record<string, Rect> = {
-  full: { x: 0, y: 0, w: CANVAS_W, h: CANVAS_H },
+  full: FULL_SHOT,
   hero: { x: 40, y: 100, w: 660, h: 420 },
   art: { x: 690, y: 92, w: 548, h: 436 },
   services: { x: 40, y: 530, w: 1210, h: 210 },
@@ -28,50 +30,20 @@ const BUBBLE_CENTER = { x: BUBBLE.x + BUBBLE.size / 2, y: BUBBLE.y + BUBBLE.size
 
 type Phase = "autoplay" | "done" | "live";
 
-class Cancelled extends Error {}
-
-function cameraTransform(r: Rect, vw: number, vh: number) {
-  if (!vw || !vh) return "none";
-  const s = Math.min(vw / r.w, vh / r.h);
-  const cw = CANVAS_W * s;
-  const ch = CANVAS_H * s;
-  let tx = vw / 2 - (r.x + r.w / 2) * s;
-  let ty = vh / 2 - (r.y + r.h / 2) * s;
-  tx = cw >= vw ? Math.min(0, Math.max(vw - cw, tx)) : (vw - cw) / 2;
-  ty = ch >= vh ? Math.min(0, Math.max(vh - ch, ty)) : (vh - ch) / 2;
-  return `translate(${tx}px, ${ty}px) scale(${s})`;
-}
-
 type Props = { config: VerticalConfig; script: IntakeScript };
 
 export default function DemoStage({ config, script }: Props) {
   // ---- layout ----
-  const viewportRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const [vw, setVw] = useState(0);
-  const vh = vw >= 640 ? Math.round(vw * 0.625) : Math.min(Math.round(vw * 1.55), 620);
-
-  useEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setVw(Math.round(entry.contentRect.width)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const [reducedMotion, setReducedMotion] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-  }, []);
+  const [vh, setVh] = useState(540);
+  const reducedMotion = useReducedMotion();
+  const started = useStartWhenVisible(rootRef);
+  const { sleep, begin, cancel, playing, setPlaying, speed, setSpeed, speedRef } = useDirector();
 
   // ---- scene state ----
   const [phase, setPhase] = useState<Phase>("autoplay");
-  const [playing, setPlaying] = useState(true);
-  const [speed, setSpeed] = useState(1);
-  const [started, setStarted] = useState(false);
   const [camera, setCamera] = useState<{ rect: Rect; ms: number }>({ rect: SHOTS.full, ms: 0 });
-  const [cursor, setCursor] = useState({ x: 640, y: 430, show: false, click: false, ms: 0 });
+  const [cursor, setCursor] = useState<CursorState>(HIDDEN_CURSOR);
 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<WidgetMessage[]>([]);
@@ -87,9 +59,6 @@ export default function DemoStage({ config, script }: Props) {
   const [flash, setFlash] = useState<Set<string>>(new Set());
   const [result, setResult] = useState<IntakeResult | null>(null);
 
-  const runId = useRef(0);
-  const pausedRef = useRef(false);
-  const speedRef = useRef(1);
   const msgId = useRef(0);
   const flashTimers = useRef<number[]>([]);
   const liveAbort = useRef<AbortController | null>(null);
@@ -98,31 +67,13 @@ export default function DemoStage({ config, script }: Props) {
   messagesRef.current = messages;
   fieldsRef.current = fields;
 
-  useEffect(() => {
-    pausedRef.current = !playing;
-  }, [playing]);
-  useEffect(() => {
-    speedRef.current = speed;
-  }, [speed]);
-
   const total = config.schema.length;
   const filled = config.schema.filter((f) => fields[f.key]).length;
 
   // ---- helpers ----
-  const sleep = useCallback(async (ms: number, id: number) => {
-    let left = ms;
-    while (left > 0) {
-      if (runId.current !== id) throw new Cancelled();
-      const step = Math.min(40, left);
-      await new Promise((r) => setTimeout(r, step));
-      if (!pausedRef.current) left -= step * speedRef.current;
-    }
-    if (runId.current !== id) throw new Cancelled();
-  }, []);
-
   const shot = useCallback((name: keyof typeof SHOTS, ms: number) => {
     setCamera({ rect: SHOTS[name], ms: Math.round(ms / speedRef.current) });
-  }, []);
+  }, [speedRef]);
 
   const addMessage = useCallback((role: WidgetMessage["role"], text: string) => {
     const m = { id: ++msgId.current, role, text };
@@ -161,16 +112,15 @@ export default function DemoStage({ config, script }: Props) {
     setFields({});
     setFlash(new Set());
     setResult(null);
-    setCursor({ x: 640, y: 430, show: false, click: false, ms: 0 });
+    setCursor(HIDDEN_CURSOR);
     setOverlayHidden(false);
   }, []);
 
   // ---- autoplay director ----
   const runAutoplay = useCallback(async () => {
-    const id = ++runId.current;
+    const id = begin();
     resetScene();
     setPhase("autoplay");
-    setPlaying(true);
     setCamera({ rect: SHOTS.full, ms: 0 });
     try {
       await sleep(900, id);
@@ -233,23 +183,7 @@ export default function DemoStage({ config, script }: Props) {
     } catch (e) {
       if (!(e instanceof Cancelled)) throw e;
     }
-  }, [addMessage, config.greeting, mergeFields, resetScene, script, shot, sleep]);
-
-  // Start the first autoplay once the window is on screen.
-  useEffect(() => {
-    if (started || !rootRef.current) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStarted(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(rootRef.current);
-    return () => io.disconnect();
-  }, [started]);
+  }, [addMessage, begin, config.greeting, mergeFields, resetScene, script, shot, sleep, speedRef]);
 
   useEffect(() => {
     if (started) runAutoplay();
@@ -258,7 +192,6 @@ export default function DemoStage({ config, script }: Props) {
   // Cancel everything on unmount.
   useEffect(
     () => () => {
-      runId.current++;
       liveAbort.current?.abort();
       flashTimers.current.forEach((t) => clearTimeout(t));
     },
@@ -266,7 +199,7 @@ export default function DemoStage({ config, script }: Props) {
   );
 
   const skipToEnd = useCallback(() => {
-    runId.current++;
+    cancel();
     resetScene();
     msgId.current = 0;
     const msgs: WidgetMessage[] = [{ id: ++msgId.current, role: "bot", text: config.greeting }];
@@ -281,21 +214,19 @@ export default function DemoStage({ config, script }: Props) {
     setResult(script.result);
     setOpen(true);
     setCamera({ rect: SHOTS.chat, ms: 900 });
-    setPlaying(true);
     setPhase("done");
-  }, [config.greeting, resetScene, script]);
+  }, [cancel, config.greeting, resetScene, script]);
 
   // ---- live mode ----
   const goLive = useCallback(() => {
-    runId.current++;
+    cancel();
     resetScene();
     setPhase("live");
-    setPlaying(true);
     setOpen(true);
     setCamera({ rect: SHOTS.chat, ms: reducedMotion ? 0 : 1000 });
     msgId.current = 0;
     setMessages([{ id: ++msgId.current, role: "bot", text: config.greeting }]);
-  }, [config.greeting, reducedMotion, resetScene]);
+  }, [cancel, config.greeting, reducedMotion, resetScene]);
 
   const sendLive = useCallback(async () => {
     const text = input.trim();
@@ -389,104 +320,22 @@ export default function DemoStage({ config, script }: Props) {
     }
   }, [streaming, config.id, input, mergeFields, result]);
 
-  const transform = useMemo(() => cameraTransform(camera.rect, vw, vh), [camera.rect, vw, vh]);
-  const camMs = reducedMotion ? 0 : camera.ms;
   const userTurns = script.turns.length;
 
   return (
     <div ref={rootRef} className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
-        {/* Browser window */}
-        <div className="intake-window-in overflow-hidden rounded-2xl border border-white/10 bg-[#e9eaee] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.8)]">
-          <div className="flex items-center gap-3 border-b border-black/10 bg-[#e9eaee] px-3 py-2.5 sm:px-4">
-            <div className="flex gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-            </div>
-            <div className="hidden items-center gap-1 text-neutral-400 sm:flex">
-              <ChevronLeft className="h-4 w-4" />
-              <ChevronRight className="h-4 w-4" />
-            </div>
-            <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[12px] text-neutral-600 shadow-sm">
-              <Lock className="h-3 w-3 shrink-0 text-neutral-400" />
-              <span className="truncate">{config.site.domain}</span>
-            </div>
-            <div
-              className={`hidden shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:flex ${
-                phase === "live" ? "bg-emerald-500/15 text-emerald-700" : "bg-black/[0.06] text-neutral-600"
-              }`}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${phase === "live" ? "bg-emerald-500 animate-pulse" : "bg-neutral-400"}`} />
-              {phase === "live" ? "Live AI" : "Demo"}
-            </div>
-          </div>
-
-          <div
-            ref={viewportRef}
-            className="relative overflow-hidden"
-            style={{ height: vh || undefined, aspectRatio: vw ? undefined : "16 / 10", background: config.site.colors.bg }}
-            onScroll={(e) => {
-              e.currentTarget.scrollTop = 0;
-              e.currentTarget.scrollLeft = 0;
-            }}
-            aria-label={`Demo: ${config.firmName} website with an AI intake chat widget`}
-          >
-            <div
-              className="absolute left-0 top-0 origin-top-left will-change-transform"
-              style={{
-                width: CANVAS_W,
-                height: CANVAS_H,
-                transform,
-                transition: `transform ${camMs}ms cubic-bezier(0.65, 0, 0.35, 1)`,
-                visibility: vw ? "visible" : "hidden",
-              }}
-            >
-              <MockSite site={config.site} />
-              <ChatWidget
-                config={config}
-                open={open}
-                messages={messages}
-                botTyping={botTyping}
-                busy={streaming}
-                input={input}
-                interactive={phase === "live"}
-                filled={filled}
-                total={total}
-                completed={result !== null}
-                error={error}
-                teaser={teaser}
-                bubblePressed={pressed}
-                onInputChange={setInput}
-                onSend={sendLive}
-                onToggle={() => setOpen((o) => !o)}
-                onRestart={goLive}
-              />
-              {/* Fake cursor */}
-              <div
-                className="pointer-events-none absolute"
-                style={{
-                  left: cursor.x,
-                  top: cursor.y,
-                  opacity: cursor.show ? 1 : 0,
-                  transition: `left ${cursor.ms}ms cubic-bezier(0.45, 0, 0.2, 1), top ${cursor.ms}ms cubic-bezier(0.45, 0, 0.2, 1), opacity 250ms`,
-                  zIndex: 50,
-                }}
-              >
-                {cursor.click && <span className="intake-ripple absolute -left-5 -top-5 h-10 w-10 rounded-full border-2 border-white" />}
-                <svg
-                  width="26"
-                  height="30"
-                  viewBox="0 0 26 30"
-                  style={{ transform: cursor.click ? "scale(0.85)" : "scale(1)", transition: "transform 120ms", filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.35))" }}
-                >
-                  <path d="M2 2 L2 24 L8 18.5 L12.5 28 L16.5 26.2 L12 17 L20 17 Z" fill="#111" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
-                </svg>
-              </div>
-            </div>
-
-            {/* End-of-autoplay call to action */}
-            {phase === "done" && !overlayHidden && (
+        <BrowserFrame
+          domain={config.site.domain}
+          live={phase === "live"}
+          background={config.site.colors.bg}
+          camera={camera}
+          reducedMotion={reducedMotion}
+          label={`Demo: ${config.firmName} website with an AI intake chat widget`}
+          onHeight={setVh}
+          overlay={
+            phase === "done" &&
+            !overlayHidden && (
               <div className="intake-fade-in absolute inset-0 flex items-center justify-center bg-navy-950/55 p-4 backdrop-blur-[2px]">
                 <div className="max-w-sm rounded-2xl border border-white/10 bg-navy-900/95 p-5 text-center shadow-2xl sm:p-6">
                   <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/15">
@@ -527,9 +376,31 @@ export default function DemoStage({ config, script }: Props) {
                   </button>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
+            )
+          }
+        >
+              <MockSite site={config.site} />
+              <ChatWidget
+                config={config}
+                open={open}
+                messages={messages}
+                botTyping={botTyping}
+                busy={streaming}
+                input={input}
+                interactive={phase === "live"}
+                filled={filled}
+                total={total}
+                completed={result !== null}
+                error={error}
+                teaser={teaser}
+                bubblePressed={pressed}
+                onInputChange={setInput}
+                onSend={sendLive}
+                onToggle={() => setOpen((o) => !o)}
+                onRestart={goLive}
+              />
+              <FakeCursor cursor={cursor} />
+        </BrowserFrame>
 
         {/* Controls */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -587,15 +458,3 @@ export default function DemoStage({ config, script }: Props) {
   );
 }
 
-function CtrlButton({ onClick, label, children }: { onClick: () => void; label: string; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/[0.08] hover:text-slate-100"
-    >
-      {children}
-      {label}
-    </button>
-  );
-}

@@ -477,34 +477,29 @@ export default function LandingPage() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </Link>
-              <a
-                href="https://dafonte-booking.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/booking"
                 className="group flex flex-col rounded-2xl border border-white/[0.08] bg-navy-900/60 p-6 hover:border-amber-500/30 hover:bg-amber-500/[0.03] transition-all"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-                    <CalendarCheck className="w-5 h-5 text-amber-400" />
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-amber-400 transition-colors" />
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4">
+                  <CalendarCheck className="w-5 h-5 text-amber-400" />
                 </div>
                 <h4
                   className="text-lg font-bold mb-1"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Booking &amp; Payments Site
+                  Online Booking &amp; Payments
                 </h4>
                 <p className="text-sm text-slate-400 mb-4 flex-1">
-                  A customizable full-stack booking platform with live calendar,
-                  Stripe payments, and an admin backend. Ready to brand for any
-                  service business — gyms, studios, salons, clinics, and more.
+                  Watch a customer book, pay and get confirmed on a sample
+                  business site while the owner&apos;s dashboard updates live.
+                  Sports training, salon, fitness studio and spa versions.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
-                  View live site
+                  Launch demo
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         </section>
