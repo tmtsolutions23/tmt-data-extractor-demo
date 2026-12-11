@@ -333,3 +333,55 @@ body::before {
     animation: none;
   }
 }
+
+/* Receptionist demo */
+@keyframes phone-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.phone-ring {
+  animation: phone-ring 1.4s ease-out infinite;
+}
+@keyframes wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.wave-bar {
+  animation: wave-bar 0.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-ring,
+  .wave-bar {
+    animation: none;
+  }
+}
+
+/* Quote demo */
+@keyframes quote-scan {
+  0% {
+    top: -20%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.quote-scan {
+  animation: quote-scan 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-scan {
+    animation: none;
+    display: none;
+  }
+}

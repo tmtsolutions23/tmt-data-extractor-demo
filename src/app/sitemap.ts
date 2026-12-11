@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://www.tmtsolutions.tech/" },
     { url: "https://www.tmtsolutions.tech/intake" },
     { url: "https://www.tmtsolutions.tech/booking" },
+    { url: "https://www.tmtsolutions.tech/receptionist" },
+    { url: "https://www.tmtsolutions.tech/quotes" },
     { url: "https://www.tmtsolutions.tech/guides" },
     ...guides.map((guide) => ({
       url: guide.canonical,

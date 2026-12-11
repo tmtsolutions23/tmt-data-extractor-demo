@@ -1,8 +1,8 @@
-# TMT Solutions: company site, AI client-intake demo and online-booking demo
+# TMT Solutions: company site and interactive AI demos
 
 **Live:** [tmtsolutions.tech](https://www.tmtsolutions.tech)
 
-A Next.js app for TMT Tech Solutions: the company landing page, study guides, and two interactive demos.
+A Next.js app for TMT Tech Solutions: the company landing page, study guides, and four interactive demos.
 
 ## Client intake demo (`/intake`)
 
@@ -35,6 +35,23 @@ widget, camera/director and firm panel are in `src/components/intake/`.
 Business config lives in `src/lib/booking-demos.ts`; components in `src/components/booking/`. Both demos share the
 browser window, camera, cursor and autoplay director in `src/components/demo/` and `src/lib/demo-camera.ts`.
 
+## AI receptionist demo (`/receptionist`)
+
+- A phone call to a fictional business (**dental office**, **plumbing & HVAC**, **veterinary clinic**, **auto repair**)
+  plays out on a phone mock-up with live captions and optional browser text-to-speech voices.
+- The owner panel shows the live call, the actions taken (availability checks, bookings, texts, technician dispatch)
+  and a call summary with urgency.
+- **Call it yourself:** visitors type as the caller. `/api/receptionist` runs Claude Haiku 5.5 with tools to check
+  availability (deterministic schedule in `src/lib/receptionist-demos.ts`), book, take messages, dispatch the on-call
+  tech and log the call.
+
+## Instant quote demo (`/quotes`)
+
+- Home-service businesses (**landscaping**, **painting**, **roofing**, **house cleaning**): the homeowner picks
+  services, answers three questions, adds a photo and gets an itemized estimate; the owner gets a scoped lead.
+- **Try it with your photo:** `/api/quote` sends the photo (resized in the browser) and answers to Claude Haiku 5.5,
+  which prices against the business's rate card (`src/lib/quote-demos.ts`) using structured output.
+
 ## Built for public traffic
 
 - **Prompt-injection hygiene:** intake rules live in the system prompt; values sent back by the browser are labelled
@@ -61,6 +78,8 @@ npm run dev        # http://localhost:3000
 | `/` | Landing page |
 | `/intake` | Client intake demo (`src/app/api/chat`; industries in `src/lib/intake-schemas.ts`) |
 | `/booking` | Online booking demo (client-side; businesses in `src/lib/booking-demos.ts`) |
+| `/receptionist` | AI receptionist demo (`src/app/api/receptionist`) |
+| `/quotes` | Instant quote demo (`src/app/api/quote`) |
 | `/guides` | Study guides |
 
 ---
