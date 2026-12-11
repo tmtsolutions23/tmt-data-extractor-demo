@@ -14,6 +14,8 @@ const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/intake", label: "Client Intake" },
   { href: "/booking", label: "Online Booking" },
+  { href: "/receptionist", label: "AI Receptionist" },
+  { href: "/quotes", label: "Instant Quotes" },
   { href: "/guides", label: "Study guides" },
   {
     href: "https://github.com/tmtsolutions23",
@@ -46,14 +48,14 @@ export default function Header() {
             </div>
           </div>
 
-          <nav className="hidden sm:flex items-center gap-1 ml-2">
+          <nav className="hidden lg:flex items-center gap-0.5 ml-2">
             {NAV_LINKS.map((link) => {
               const isActive =
                 !link.external &&
                 (link.href === "/"
                   ? pathname === "/"
                   : pathname === link.href || pathname.startsWith(`${link.href}/`));
-              const className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              const className = `whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 isActive
                   ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                   : "text-slate-400 hover:text-slate-300 hover:bg-white/[0.04]"
@@ -80,14 +82,14 @@ export default function Header() {
           </nav>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+        <div className="hidden xl:flex items-center gap-2 text-xs text-slate-500">
           <Shield className="w-3.5 h-3.5" />
           <span>Your data is never stored</span>
         </div>
       </div>
 
       {/* Mobile nav */}
-      <div className="sm:hidden flex items-center gap-1.5 px-4 pb-3 overflow-x-auto">
+      <div className="lg:hidden flex items-center gap-1.5 px-4 pb-3 overflow-x-auto">
         {NAV_LINKS.map((link) => {
           const isActive =
             !link.external &&
