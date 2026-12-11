@@ -13,8 +13,8 @@ type NavLink = {
 const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/intake", label: "Client Intake" },
-  { href: "/guides", label: "Study guides" },
   { href: "/booking", label: "Online Booking" },
+  { href: "/guides", label: "Study guides" },
   {
     href: "https://github.com/tmtsolutions23",
     label: "GitHub",
