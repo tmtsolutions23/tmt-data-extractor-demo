@@ -11,6 +11,8 @@ import {
   type ReceptionVertical,
   type Urgency,
 } from "@/lib/receptionist-demos";
+import { LIVE_VOICE_MODEL, VOICES } from "@/lib/voice";
+import { synthesize } from "@/lib/tts";
 
 export const maxDuration = 30;
 
@@ -308,5 +310,13 @@ export async function POST(request: NextRequest) {
   }
 
   if (!reply) reply = "Got it. Is there anything else I can help with?";
-  return NextResponse.json({ reply, events, outcome });
+
+  // Natural voice for the reply; the page falls back to the browser's voice if this fails.
+  let audio: string | undefined;
+  const voices = VOICES[v.id];
+  if (voices && body.voice !== false) {
+    const buf = await synthesize(reply.slice(0, 600), voices.agent, LIVE_VOICE_MODEL, 8000);
+    if (buf) audio = `data:audio/mpeg;base64,${buf.toString("base64")}`;
+  }
+  return NextResponse.json({ reply, events, outcome, audio });
 }
