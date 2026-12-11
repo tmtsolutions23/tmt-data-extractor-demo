@@ -7,7 +7,7 @@ import { Play, Smile, Wrench, PawPrint, Car, PhoneIncoming, CalendarCheck2, Clip
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ReceptionStage from "@/components/receptionist/ReceptionStage";
-import { unlockSpeech } from "@/components/demo/useSpeech";
+import { unlockVoice } from "@/components/demo/useVoice";
 import { RECEPTION_VERTICALS } from "@/lib/receptionist-demos";
 
 const ICONS: Record<string, LucideIcon> = { dental: Smile, plumbing: Wrench, vet: PawPrint, auto: Car };
@@ -22,7 +22,7 @@ export default function ReceptionistPage() {
   const [vertical, setVertical] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const launch = (id: string) => {
-    unlockSpeech(); // this click is the gesture mobile browsers need before the call can talk
+    unlockVoice(); // this click is the gesture mobile browsers need before the call can talk
     setVertical(id);
     requestAnimationFrame(() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };

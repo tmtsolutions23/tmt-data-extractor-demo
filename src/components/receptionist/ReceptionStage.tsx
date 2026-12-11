@@ -6,7 +6,8 @@ import BrowserFrame from "@/components/demo/BrowserFrame";
 import BusinessSite from "@/components/demo/BusinessSite";
 import FakeCursor, { CtrlButton, HIDDEN_CURSOR, type CursorState } from "@/components/demo/FakeCursor";
 import { Cancelled, useDirector, useReducedMotion, useStartWhenVisible } from "@/components/demo/useDirector";
-import { unlockSpeech, useSpeech } from "@/components/demo/useSpeech";
+import { prefetchVoice, unlockVoice, useVoice } from "@/components/demo/useVoice";
+import { lineAudioUrl } from "@/lib/voice";
 import { FULL_SHOT, type Rect } from "@/lib/demo-camera";
 import type { CallEvent, CallOutcome, ReceptionVertical } from "@/lib/receptionist-demos";
 import PhoneWidget, { CALL_BTN, PHONE, type CallPhase, type CaptionLine } from "./PhoneWidget";
@@ -29,7 +30,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
   const reducedMotion = useReducedMotion();
   const started = useStartWhenVisible(rootRef);
   const { sleep, begin, cancel, playing, setPlaying, speed, setSpeed, speedRef } = useDirector();
-  const speech = useSpeech();
+  const speech = useVoice();
 
   const [phase, setPhase] = useState<Phase>("autoplay");
   const [camera, setCamera] = useState<{ rect: Rect; ms: number }>({ rect: SHOTS.full, ms: 0 });
@@ -113,6 +114,8 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
     resetScene();
     setPhase("autoplay");
     setCamera({ rect: SHOTS.full, ms: 0 });
+    // Start loading the call's audio now: by the time the phone rings, it's in the cache.
+    if (speech.isOn()) prefetchVoice(v.script.lines.map((l, i) => lineAudioUrl(v.id, i, l.text)));
     try {
       await sleep(800, id);
       shot("hero", 1600);
@@ -140,7 +143,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
       await sleep(2600, id);
       setCallPhase("live");
 
-      for (const line of v.script.lines) {
+      for (const [index, line] of v.script.lines.entries()) {
         setSpeaking(line.who);
         const fallback = Math.min(4200, Math.max(1100, line.text.length * (line.who === "ai" ? 38 : 34)));
         if (line.who === "caller") await sleep(500, id);
@@ -148,7 +151,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
         // Wait for the voice when it's on, but never less than a comfortable reading time,
         // so captions keep their pace even if the browser blocks speech.
         const voiced = speech.isOn();
-        const spoken = speech.speak(line.text, line.who);
+        const spoken = speech.speak(line.text, line.who, lineAudioUrl(v.id, index, line.text));
         await Promise.all([spoken, sleep(voiced ? Math.round(fallback * 0.6) : fallback, id)]);
         if (voiced) await sleep(250, id);
         setSpeaking(null);
@@ -199,7 +202,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
 
   // ---- live ----
   const startLiveCall = useCallback(async () => {
-    unlockSpeech();
+    unlockVoice();
     cancel();
     resetScene();
     setPhase("live");
@@ -214,14 +217,14 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
     lineId.current = 0;
     setSpeaking("ai");
     setLines([{ id: ++lineId.current, who: "ai", text: v.greeting }]);
-    await speech.speak(v.greeting, "ai");
+    await speech.speak(v.greeting, "ai", lineAudioUrl(v.id, "g", v.greeting));
     if (gen === callGen.current) setSpeaking(null);
-  }, [cancel, reducedMotion, resetScene, speech, v.greeting]);
+  }, [cancel, reducedMotion, resetScene, speech, v.greeting, v.id]);
 
   const sendLive = useCallback(async () => {
     const text = input.trim();
     if (!text || busy || callPhase !== "live") return;
-    unlockSpeech();
+    unlockVoice();
     setError(null);
     setInput("");
     const history = [...linesRef.current, { id: ++lineId.current, who: "caller" as const, text }];
@@ -252,7 +255,7 @@ export default function ReceptionStage({ v }: { v: ReceptionVertical }) {
         setBusy(false);
         setSpeaking("ai");
         addLine("ai", data.reply);
-        await speech.speak(data.reply, "ai");
+        await speech.speak(data.reply, "ai", typeof data.audio === "string" ? data.audio : null);
         setSpeaking(null);
       }
     } catch (e) {
