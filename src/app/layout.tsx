@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import FloatingIntakeWidget from "@/components/FloatingIntakeWidget";
 import "./globals.css";
 
 // Fonts are stored in the repo (variable woff2, latin subset) so builds never depend on
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | TMT Tech Solutions",
   },
   description:
-    "AI-powered workflow automation for businesses. Document processing, client intake, and custom integrations built by a team with 14+ years of IT expertise.",
+    "AI-powered workflow automation for businesses. Document processing, client intake, and custom integrations built with 14+ years of IT and network engineering expertise.",
   openGraph: {
     title: "TMT Tech Solutions | AI Automation for Business",
     description:
@@ -57,6 +58,7 @@ export default function RootLayout({
         className={`${dmSans.variable} ${bricolage.variable} antialiased`}
       >
         {children}
+        <FloatingIntakeWidget />
       </body>
     </html>
   );

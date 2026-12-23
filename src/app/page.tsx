@@ -5,7 +5,6 @@ import {
   Cog,
   Shield,
   ArrowRight,
-  Mail,
   Zap,
   ChevronRight,
   BookOpen,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ContactSection from "@/components/ContactSection";
 
 const SERVICES = [
   {
@@ -32,7 +32,7 @@ const SERVICES = [
     icon: MessageSquare,
     title: "Smart Client Intake",
     description:
-      "An AI chat widget for your website that runs your intake conversationally and hands your team a qualified lead. Demos for law, medical, real estate, and accounting.",
+      "An AI chat widget for your website that runs your intake conversationally and hands your staff a qualified lead. Demos for law, medical, real estate, and accounting.",
     href: "/intake",
     cta: "Try the demo",
   },
@@ -40,7 +40,7 @@ const SERVICES = [
     icon: Cog,
     title: "Custom Automation & Integration",
     description:
-      "End-to-end workflow automation connecting your existing tools. From data entry to reporting — we eliminate the manual steps.",
+      "End-to-end workflow automation connecting your existing tools. From data entry to reporting — I automate the manual steps.",
     href: null,
     cta: null,
   },
@@ -111,7 +111,7 @@ export default function LandingPage() {
               className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              We build the systems
+              I build the systems
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">
                 that run your business.
@@ -151,7 +151,7 @@ export default function LandingPage() {
                 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Software we&apos;ve built,
+                Software I&apos;ve built,
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">
                   running in production.
@@ -185,11 +185,11 @@ export default function LandingPage() {
                   The ancient library, reimagined.
                 </h4>
                 <p className="text-sm sm:text-base text-slate-400 leading-relaxed mb-6 flex-1">
-                  An AI-powered knowledge base we built from the ground up.
+                  An AI-powered knowledge base built from the ground up.
                   Organizations upload their documents and ask questions in
                   plain language — Alexandria answers using only their data,
-                  with cited sources and zero hallucination. Private, secure,
-                  and SOC 2 certified.
+                  with cited sources. Private, built on Supabase with row-level
+                  security and MFA.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 group-hover:text-amber-300 transition-colors">
                   Visit libalexandria.org
@@ -357,7 +357,7 @@ export default function LandingPage() {
                   project.
                 </p>
                 <p className="text-slate-400 leading-relaxed">
-                  We don&apos;t just bolt AI onto your workflow — we understand
+                  I don&apos;t just bolt AI onto your workflow — I understand
                   the full stack underneath it. That means solutions that
                   actually integrate with your existing systems and scale with
                   your business.
@@ -390,7 +390,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Services / What We Build */}
+        {/* Services / What I Build */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
           <div className="text-center mb-8 sm:mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
@@ -400,7 +400,7 @@ export default function LandingPage() {
               className="text-3xl sm:text-4xl font-bold tracking-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              What We Build
+              What I Build
             </h3>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -549,35 +549,7 @@ export default function LandingPage() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
-          <div className="max-w-2xl mx-auto text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
-              Get Started
-            </p>
-            <h3
-              className="text-3xl sm:text-4xl font-bold tracking-tight mb-4"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Let&apos;s talk about your
-              <br />
-              automation needs.
-            </h3>
-            <p className="text-slate-400 mb-8">
-              Whether you need document processing, client intake automation, or
-              a custom integration — we&apos;ll build it right.
-            </p>
-            <a
-              href="mailto:info@tmtsolutions.tech"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-navy-950 font-semibold text-sm transition-all shadow-[0_0_20px_rgba(251,191,36,0.15)] hover:shadow-[0_0_30px_rgba(251,191,36,0.25)]"
-            >
-              <Mail className="w-4 h-4" />
-              info@tmtsolutions.tech
-            </a>
-            <p className="text-xs text-slate-500 mt-4">
-              TMT Tech Solutions LLC, Ossining, NY
-            </p>
-          </div>
-        </section>
+        <ContactSection />
 
         <Footer />
       </div>
