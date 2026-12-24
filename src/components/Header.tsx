@@ -14,8 +14,8 @@ const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/intake", label: "Client Intake" },
   { href: "/booking", label: "Online Booking" },
-  { href: "/receptionist", label: "AI Receptionist" },
   { href: "/quotes", label: "Instant Quotes" },
+  { href: "/staging", label: "3D Staging" },
   { href: "/guides", label: "Study guides" },
   {
     href: "https://github.com/tmtsolutions23",

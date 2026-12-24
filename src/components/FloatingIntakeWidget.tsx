@@ -20,7 +20,7 @@ type LeadDraft = {
   need_summary?: string;
 };
 
-const DEMO_ROUTES = ["/intake", "/booking", "/receptionist", "/quotes", "/voice-test"];
+const DEMO_ROUTES = ["/intake", "/booking", "/receptionist", "/quotes", "/staging", "/voice-test"];
 
 const INITIAL_GREETING: ChatMessage = {
   role: "assistant",

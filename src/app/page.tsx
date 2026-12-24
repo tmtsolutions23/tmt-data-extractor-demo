@@ -12,7 +12,6 @@ import {
   RefreshCw,
   CalendarCheck,
   Radar,
-  PhoneCall,
   Calculator,
 } from "lucide-react";
 import Header from "@/components/Header";
@@ -503,27 +502,6 @@ export default function LandingPage() {
                 </span>
               </Link>
               <Link
-                href="/receptionist"
-                className="group flex flex-col rounded-2xl border border-white/[0.08] bg-navy-900/60 p-6 hover:border-amber-500/30 hover:bg-amber-500/[0.03] transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4">
-                  <PhoneCall className="w-5 h-5 text-amber-400" />
-                </div>
-                <h4
-                  className="text-lg font-bold mb-1"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  AI Receptionist
-                </h4>
-                <p className="text-sm text-slate-400 mb-4 flex-1">
-                  Listen in as an AI answers after-hours calls, books appointments and dispatches emergencies, then call it yourself. Dental, plumbing, vet and auto repair versions.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
-                  Launch demo
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </Link>
-              <Link
                 href="/quotes"
                 className="group flex flex-col rounded-2xl border border-white/[0.08] bg-navy-900/60 p-6 hover:border-amber-500/30 hover:bg-amber-500/[0.03] transition-all"
               >
@@ -538,6 +516,27 @@ export default function LandingPage() {
                 </h4>
                 <p className="text-sm text-slate-400 mb-4 flex-1">
                   A homeowner snaps a photo and gets an itemized price in seconds; the owner gets a scoped lead. Landscaping, painting, roofing and cleaning versions.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
+                  Launch demo
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+              <Link
+                href="/staging"
+                className="group flex flex-col rounded-2xl border border-white/[0.08] bg-navy-900/60 p-6 hover:border-amber-500/30 hover:bg-amber-500/[0.03] transition-all"
+              >
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4">
+                  <Radar className="w-5 h-5 text-amber-400" />
+                </div>
+                <h4
+                  className="text-lg font-bold mb-1"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  AI 3D Room Makeover (Real Estate)
+                </h4>
+                <p className="text-sm text-slate-400 mb-4 flex-1">
+                  Watch a buyer or seller preview an interactive Before &amp; After 3D room makeover from a single listing photo while the brokerage captures a qualified showing lead. Living room, kitchen, basement and patio versions.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
                   Launch demo
