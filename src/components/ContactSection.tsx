@@ -65,61 +65,51 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
-      <div className="rounded-3xl border border-white/[0.08] bg-navy-900/50 p-6 sm:p-10 lg:p-12">
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-          {/* Left column: Direct info + positioning */}
-          <div className="lg:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
-              Get Started
-            </p>
-            <h3
-              className="text-3xl sm:text-4xl font-bold tracking-tight mb-4"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Let&apos;s talk about your
-              <br />
-              automation needs.
-            </h3>
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-              Whether you need email security &amp; Microsoft 365 hardening, a
-              modern booking site, n8n workflow automation, or AI document
-              intake — I&apos;ll scope it clearly and build it right.
-            </p>
-
-            <div className="space-y-3 text-sm mb-6">
-              <a
-                href="mailto:info@tmtsolutions.tech"
-                className="flex items-center gap-3 text-slate-300 hover:text-amber-400 transition-colors"
+    <section id="contact" className="border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="rounded-2xl border border-white/[0.08] bg-navy-900/50 p-6 sm:p-8 lg:p-10">
+          <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+            {/* Left column: Direct info */}
+            <div className="lg:col-span-2">
+              <h3
+                className="text-2xl sm:text-3xl font-bold tracking-tight mb-3"
+                style={{ fontFamily: "var(--font-display)" }}
               >
-                <span className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4 text-amber-400" />
-                </span>
-                <span>info@tmtsolutions.tech</span>
-              </a>
-              <div className="flex items-center gap-3 text-slate-400">
-                <span className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4 text-slate-400" />
-                </span>
-                <span>TMT Tech Solutions LLC · Ossining, NY (Westchester County)</span>
-              </div>
-              <div className="flex items-center gap-3 text-slate-400">
-                <span className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
-                  <Globe className="w-4 h-4 text-slate-400" />
-                </span>
-                <span>English &amp; Español (Bilingual support)</span>
-              </div>
-            </div>
+                Start a project
+              </h3>
+              <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                Whether you need Microsoft 365 and email security, a modern booking
+                site, workflow automation, or AI document intake, I&apos;ll scope
+                it clearly and build it right.
+              </p>
 
-            <button
-              type="button"
-              onClick={openChatbot}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs font-medium text-slate-300 hover:border-amber-500/40 hover:text-amber-300 transition-all cursor-pointer"
-            >
-              <MessageSquare className="w-4 h-4 text-amber-400" />
-              Prefer chat? Open the quick intake assistant
-            </button>
-          </div>
+              <div className="space-y-3 text-sm mb-6">
+                <a
+                  href="mailto:info@tmtsolutions.tech"
+                  className="flex items-center gap-3 text-slate-300 hover:text-amber-400 transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>info@tmtsolutions.tech</span>
+                </a>
+                <div className="flex items-center gap-3 text-slate-400">
+                  <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
+                  <span>Ossining, NY (Westchester County)</span>
+                </div>
+                <div className="flex items-center gap-3 text-slate-400">
+                  <Globe className="w-4 h-4 text-slate-400 shrink-0" />
+                  <span>English &amp; Español</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={openChatbot}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.1] bg-navy-950/60 text-xs font-medium text-slate-300 hover:border-amber-500/40 hover:text-amber-300 transition-colors cursor-pointer"
+              >
+                <MessageSquare className="w-4 h-4 text-amber-400" />
+                Open intake assistant
+              </button>
+            </div>
 
           {/* Right column: Contact form */}
           <div className="lg:col-span-3">
@@ -310,7 +300,7 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-navy-950 font-semibold text-sm transition-all shadow-[0_0_20px_rgba(251,191,36,0.15)] hover:shadow-[0_0_30px_rgba(251,191,36,0.25)] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer"
                   >
                     {submitting ? (
                       <>
@@ -327,6 +317,7 @@ export default function ContactSection() {
                 </div>
               </form>
             )}
+            </div>
           </div>
         </div>
       </div>

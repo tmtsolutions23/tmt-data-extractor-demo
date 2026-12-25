@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
-import { MessageSquare, X, Send, Loader2, CheckCircle2, Sparkles } from "lucide-react";
+import { MessageSquare, X, Send, Loader2, CheckCircle2 } from "lucide-react";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -120,18 +120,13 @@ export default function FloatingIntakeWidget() {
         <div className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[380px] rounded-2xl border border-white/[0.12] bg-[#0B1221] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-navy-900/90">
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-slate-100" style={{ fontFamily: "var(--font-display)" }}>
-                  TMT Project Intake
-                </p>
-                <p className="text-[11px] text-slate-400">
-                  Gihuber Then · Ossining, NY · EN / ES
-                </p>
-              </div>
+            <div>
+              <p className="text-xs font-bold text-slate-100" style={{ fontFamily: "var(--font-display)" }}>
+                TMT Project Intake
+              </p>
+              <p className="text-[11px] text-slate-400">
+                Ossining, NY (English / Español)
+              </p>
             </div>
             <button
               type="button"

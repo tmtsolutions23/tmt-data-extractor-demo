@@ -44,36 +44,22 @@ export default function StagingPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -right-[20%] -top-[40%] h-[800px] w-[800px] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.06)_0%,transparent_70%)]" />
-        <div className="absolute -bottom-[30%] -left-[20%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.05)_0%,transparent_70%)]" />
-      </div>
+    <div className="min-h-screen flex flex-col">
+      <Header />
 
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Header />
-
-        <section className="mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pb-8 sm:pt-12">
-          <div className="max-w-2xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
-              Real Estate AI Demo
-            </div>
-            <h2
-              className="mb-3 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              AI 3D room makeovers
-              <br />
-              <span className="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">
-                from a single listing photo.
-              </span>
-            </h2>
-            <p className="max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-              Pick a Westchester property scenario and watch a buyer or seller preview an interactive Before &amp; After 3D makeover while the brokerage captures a qualified showing lead. Then try it with a room photo of your own.
-            </p>
-          </div>
-        </section>
+      <section className="mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pb-8 sm:pt-10">
+        <div className="max-w-2xl">
+          <h2
+            className="mb-3 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            AI 3D room makeovers from a single listing photo.
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-slate-400">
+            Pick a Westchester property scenario to watch a buyer or seller preview an interactive before-and-after makeover while the brokerage captures a showing lead. Then try it with a room photo of your own.
+          </p>
+        </div>
+      </section>
 
         <section className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 sm:px-6 sm:pb-24">
           <div
@@ -156,7 +142,6 @@ export default function StagingPage() {
         </section>
 
         <Footer />
-      </div>
     </div>
   );
 }
